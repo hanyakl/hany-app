@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رسالة خير - منصة إسلامية تعليمية شاملة</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="app">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+      </div>
+
+      <header class="header">
+        <div class="logo">
+          <div class="logo-icon"><div class="book-icon">📖</div><div class="quill">🪶</div></div>
+          <div class="logo-text">
+            <h1>رسالة خير</h1>
+            <p>منصة إسلامية تعليمية شاملة</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="icon-btn" onclick="showNotification()">🔔</div>
+          <div class="icon-btn profile">👤</div>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section id="home" class="page active">
+          <div class="verse-container">
+            <div class="verse-banner">
+              <div class="verse-badge">آية اليوم</div>
+              <p class="verse">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</p>
+              <div class="verse-ref">سورة هود - الآية 88</div>
+            </div>
+          </div>
+
+          <div class="top-row">
+            <div class="glass-card tasbih-card">
+              <div class="card-title">التسبيح</div>
+              <div class="tasbih-visual"><div class="beads" id="beads"></div></div>
+              <div class="counter-display" id="tasbih-count">0</div>
+              <div class="tasbih-actions">
+                <button class="circle-btn reset" onclick="resetTasbih()">↺</button>
+                <button class="circle-btn plus" onclick="incrementTasbih()">+</button>
+              </div>
+              <div class="tasbih-sound-toggle">
+                <label><input type="checkbox" id="soundToggle" checked> صوت التسبيح</label>
+              </div>
+            </div>
+
+            <div class="glass-card prayer-card">
+              <div class="card-title">مواقيت الصلاة <span class="location">📍 إربد</span></div>
+              <div class="prayer-list" id="prayerList"></div>
+              <div class="prayer-toggle">
+                <span>تنبيه الصلاة</span>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="search-global">
+            <input type="text" id="globalSearch" placeholder="ابحث في المنصة..." oninput="globalSearch(this.value)">
+          </div>
+
+          <div class="section-title">الأقسام</div>
+          <div class="categories-grid">
+            <div class="category-card" onclick="navigate('quran')"><div class="cat-icon">📖</div><span>القرآن الكريم</span></div>
+            <div class="category-card" onclick="navigate('hadith')"><div class="cat-icon">📚</div><span>الحديث والسنة</span></div>
+            <div class="category-card" onclick="navigate('seerah')"><div class="cat-icon">🕌</div><span>السيرة النبوية</span></div>
+            <div class="category-card" onclick="navigate('stories')"><div class="cat-icon">🌳</div><span>قصص الأنبياء</span></div>
+            <div class="category-card" onclick="navigate('adhkar')"><div class="cat-icon">🪔</div><span>الأذكار والدعاء</span></div>
+            <div class="category-card" onclick="navigate('fatwa')"><div class="cat-icon">✒️</div><span>الفتوى</span></div>
+            <div class="category-card" onclick="navigate('library')"><div class="cat-icon">📖</div><span>المكتبة</span></div>
+            <div class="category-card" onclick="navigate('academy')"><div class="cat-icon">🎓</div><span>الأكاديمية</span></div>
+          </div>
+
+          <div class="bottom-row">
+            <div class="glass-card radio-card">
+              <div class="card-title">راديو رسالة خير</div>
+              <div class="radio-visual"><div class="wave" id="wave"></div></div>
+              <div class="radio-controls">
+                <button>⏮</button>
+                <button class="play-btn" id="playBtn">▶</button>
+                <button>⏭</button>
+              </div>
+              <div class="radio-info" id="radioInfo">إذاعة القرآن الكريم</div>
+            </div>
+
+            <div class="glass-card article-card">
+              <div class="article-badge">مقال اليوم</div>
+              <div class="article-image"></div>
+              <h3>أسرار الطمأنينة في حياة المسلم</h3>
+              <p>كيف يحقق المسلم السكينة والراحة في قلبه؟</p>
+              <button class="gold-btn" onclick="navigate('article')">اقرأ الآن</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="quran" class="page">
+          <div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>القرآن الكريم</h2></div>
+          <div class="search-box"><input type="text" placeholder="ابحث عن سورة..." oninput="filterSurahs(this.value)"></div>
+          <div class="surah-list" id="surahList"></div>
+        </section>
+
+        <section id="hadith" class="page">
+          <div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>الحديث والسنة</h2></div>
+          <div class="collection-grid">
+            <div class="collection-card" onclick="showHadith('bukhari')">صحيح البخاري</div>
+            <div class="collection-card" onclick="showHadith('muslim')">صحيح مسلم</div>
+            <div class="collection-card" onclick="showHadith('abudawud')">سنن أبي داود</div>
+            <div class="collection-card" onclick="showHadith('tirmidhi')">جامع الترمذي</div>
+          </div>
+          <div id="hadithContent" class="hadith-content"></div>
+        </section>
+
+        <section id="adhkar" class="page">
+          <div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>الأذكار والدعاء</h2></div>
+          <div class="adhkar-list">
+            <div class="adhkar-item"><strong>أذكار الصباح</strong><p>أصبحنا وأصبح الملك لله...</p></div>
+            <div class="adhkar-item"><strong>أذكار المساء</strong><p>أمسينا وأمسى الملك لله...</p></div>
+            <div class="adhkar-item"><strong>دعاء الاستفتاح</strong><p>اللهم باعد بيني وبين خطاياي...</p></div>
+          </div>
+        </section>
+
+        <section id="article" class="page">
+          <div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>مقال اليوم</h2></div>
+          <div class="article-full">
+            <div class="article-hero"></div>
+            <h2>أسرار الطمأنينة في حياة المسلم</h2>
+            <p>الطمأنينة نعمة عظيمة يمنّ الله بها على عباده المؤمنين. قال تعالى: ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾.</p>
+            <p>من أهم أسرار الطمأنينة: الإكثار من ذكر الله، والتوكل عليه حق التوكل، وقراءة القرآن بتدبر، والصبر على البلاء، والدعاء بخشوع وتضرع.</p>
+            <p>كما أن حسن الظن بالله والرضا بقضائه من أعظم أسباب راحة القلب وسكينته.</p>
+          </div>
+        </section>
+
+        <section id="seerah" class="page"><div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>السيرة النبوية</h2></div><div class="placeholder">محتوى السيرة قيد الإثراء...</div></section>
+        <section id="stories" class="page"><div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>قصص الأنبياء</h2></div><div class="placeholder">قصص الأنبياء قيد الإعداد...</div></section>
+        <section id="fatwa" class="page"><div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>الفتوى والاستشارات</h2></div><div class="placeholder">قسم الفتاوى قيد التطوير...</div></section>
+        <section id="library" class="page"><div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>المكتبة الإسلامية</h2></div><div class="placeholder">المكتبة قيد الإضافة...</div></section>
+        <section id="academy" class="page"><div class="page-header"><button class="back-btn" onclick="navigate('home')">←</button><h2>أكاديمية رسالة خير</h2></div><div class="placeholder">الأكاديمية قيد الإطلاق...</div></section>
+      </main>
+
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="navigate('settings')"><div class="nav-icon">⚙️</div><span>الإعدادات</span></div>
+        <div class="nav-item" onclick="navigate('more')"><div class="nav-icon">⊞</div><span>المزيد</span></div>
+        <div class="nav-item" onclick="navigate('favorites')"><div class="nav-icon">❤️</div><span>المفضلة</span></div>
+        <div class="nav-item active" onclick="navigate('home')"><div class="nav-icon home-icon">🏠</div><span>الرئيسية</span></div>
+        <div class="nav-item" onclick="navigate('downloads')"><div class="nav-icon">⬇️</div><span>التنزيلات</span></div>
+        <div class="nav-item" onclick="navigate('follow')"><div class="nav-icon">🔖</div><span>المتابعة</span></div>
+        <div class="nav-item" onclick="navigate('search')"><div class="nav-icon">🔍</div><span>بحث</span></div>
+      </nav>
+    </div>
+  </div>
+
+  <audio id="tasbihSound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-simple-click-1126.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
